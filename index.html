@@ -56,7 +56,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:70;box-shadow:0 0 14px rgba(255,138,76,.85);transition:width .1s linear}
 /* ---------- hero scene: particles assemble into an AI head (canvas 2D, no libs) ---------- */
 .hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
-@media(max-width:760px){.hero-canvas{opacity:.6}}
+@media(max-width:760px){.hero-canvas{opacity:.45}}
 
 /* ---------- atmosphere: slow glows, rules, grain, vignette (behind everything) ---------- */
 .atmos{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
@@ -1446,8 +1446,19 @@ footer .note span{display:block;color:var(--muted-2)}
     function build(){
       var small = W < 760;
       var cx = small ? W * 0.5 : W * 0.79;
-      var cy = small ? H * 0.24 : H * 0.31;
-      var s  = small ? Math.min(W * 0.22, H * 0.13) : Math.min(W * 0.098, H * 0.25);
+      var cy = small ? H * 0.31 : H * 0.31;
+      var s  = small ? Math.min(W * 0.19, H * 0.11) : Math.min(W * 0.098, H * 0.25);
+      if (small) {
+        // sit the head behind the lede paragraph, clear of the headline above it
+        var lede = hero.querySelector('.lede');
+        if (lede) {
+          var lr = lede.getBoundingClientRect(), hr = cv.getBoundingClientRect();
+          var mid = (lr.top + lr.bottom) / 2 - hr.top;
+          var top = lr.top - hr.top;            // first line of the paragraph
+          var rad = s * 1.12;
+          cy = Math.max(top + rad + 6, Math.min(mid, H - rad - 6));
+        }
+      }
       var pts = [];
       var i, a;
       var outlineN = small ? 30 : 54;
