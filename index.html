@@ -1290,7 +1290,7 @@ footer .note span{display:block;color:rgba(242,237,226,.4)}
       entries.forEach(function(e){
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:0.12});
+    }, {rootMargin:'0px 0px -10% 0px', threshold:0});
     targets.forEach(function(t){ io.observe(t); });
   } else {
     targets.forEach(function(t){ t.classList.add('in'); });
