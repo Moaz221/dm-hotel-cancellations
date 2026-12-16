@@ -521,6 +521,30 @@ footer .note span{color:#C2CCDB}
   .nav-cta{font-size:14px;padding:7px 12px;gap:5px}
   .nav-pill a{font-size:14.5px;padding:9px 4px}
 }
+
+/* ---------- 8-section pill index ---------- */
+.nav-pill{max-width:100%}
+.nav-pill a{flex:0 0 auto;padding:9px 13px;font-size:14px;letter-spacing:0}
+@media(max-width:1179px){
+  .nav-pill{order:3;width:max-content;max-width:100%;margin:0 auto;justify-content:flex-start;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+  .nav-pill::-webkit-scrollbar{display:none}
+  .nav-pill a{padding:8px 12px}
+}
+@media(max-width:820px){
+  .nav-pill a{font-size:14px;padding:8px 11px}
+}
+
+@media(min-width:1180px){
+  .nav-in{gap:12px;padding:11px clamp(16px,3vw,28px)}
+  .nav-pill a{padding:9px 10px}
+  .nav-cta{padding:10px 16px;font-size:14.5px}
+  .brand-name{font-size:.9rem;letter-spacing:.11em}
+  .brand-badge{width:34px;height:34px}
+  .brand-badge svg{width:18px;height:18px}
+}
 </style>
 </head>
 <body>
@@ -542,9 +566,14 @@ footer .note span{color:#C2CCDB}
       <span class="brand-name">Booking <i>/</i> Signals</span>
     </a>
     <div class="nav-pill">
-      <a href="#eda" data-group="findings">Findings</a>
-      <a href="#transform" data-group="method">Method</a>
-      <a href="#results" data-group="results">Results</a>
+      <a href="#question">Question</a>
+      <a href="#data">Data</a>
+      <a href="#eda">Analysis</a>
+      <a href="#transform">Transformations</a>
+      <a href="#features">Features</a>
+      <a href="#pca">Components</a>
+      <a href="#results">Results</a>
+      <a href="#closing">Conclusion</a>
     </div>
     <a class="nav-cta" href="https://drive.google.com/drive/folders/1TxvKXPC8SQ7PTu7BDBUQZcQATG0SoeI2" target="_blank" rel="noopener">Project Notes <span class="arw" aria-hidden="true">&#8599;</span></a>
   </div>
@@ -1576,22 +1605,28 @@ footer .note span{color:#C2CCDB}
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(setBarh); }
 
 
-  /* section index: one pill group per part of the project */
+  /* section index: the pill mirrors the eight real sections */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-pill a'));
-  var GROUPS = {findings:['question','data','eda'], method:['transform','features','pca'], results:['results','closing']};
-  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var pill = document.querySelector('.nav-pill');
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function revealActive(){
+    var act = pill && pill.querySelector('a.active');
+    if (!act || !pill) return;
+    if (pill.scrollWidth <= pill.clientWidth + 2) return;
+    var target = act.offsetLeft - (pill.clientWidth - act.offsetWidth) / 2;
+    if (pill.scrollTo) { pill.scrollTo({left: Math.max(0, target), behavior: 'smooth'}); }
+    else { pill.scrollLeft = Math.max(0, target); }
+  }
   function setActive(id){
-    var g = null, k;
-    for (k in GROUPS) { if (GROUPS[k].indexOf(id) > -1) g = k; }
-    if (!g) return;
-    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-group') === g); });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+    revealActive();
   }
   if ('IntersectionObserver' in window && secs.length) {
     var spy = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); });
     }, {rootMargin:'-45% 0px -45% 0px'});
     secs.forEach(function(sp){ spy.observe(sp); });
-  } else { setActive('question'); }
+  }
   setActive('question');
 })();
 </script>
