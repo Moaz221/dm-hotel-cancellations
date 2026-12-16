@@ -270,7 +270,7 @@ details .dict{margin-top:16px;display:grid;gap:0}
 /* ---------- links / footer ---------- */
 .links{max-width:var(--maxw);margin:clamp(56px,7vw,96px) auto 0;padding:0 var(--pad)}
 .links-inner{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(26px,3.4vw,40px) 0;display:grid;gap:clamp(22px,3vw,40px)}
-@media(min-width:880px){.links-inner{grid-template-columns:1.1fr 1fr}}
+@media(min-width:880px){.links-inner{grid-template-columns:1fr}}
 .links h2{font-size:clamp(1.5rem,2.6vw,2rem)}
 .linklist{display:grid;gap:0;align-content:start}
 .linklist a{
@@ -313,6 +313,49 @@ footer .note span{display:block;color:var(--muted-2)}
   body::after,.rail,.progress{display:none}
   .reveal{opacity:1;transform:none}
 }
+/* closing: project stages + team */
+.close-head{display:grid;gap:clamp(20px,3vw,40px)}
+@media(min-width:880px){.close-head{grid-template-columns:1.12fr .88fr;align-items:start}}
+.lbl{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-bottom:9px}
+.team{padding-top:4px}
+@media(min-width:880px){.team{border-left:1px solid var(--line);padding-left:clamp(16px,2.4vw,28px)}}
+@media(max-width:879px){.team{border-top:1px solid var(--line);padding-top:20px}}
+.team-list{list-style:none;margin:0;padding:0}
+.team-list li{font-family:var(--serif);font-size:clamp(1rem,1.5vw,1.1rem);color:var(--ink);padding:11px 0;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+.team-list li:last-child{border-bottom:0;padding-bottom:0}
+.team-list li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:11px;vertical-align:2px;box-shadow:0 0 10px rgba(255,138,76,.85)}
+.stages{display:grid;gap:14px;margin-top:clamp(22px,3vw,32px)}
+@media(min-width:880px){.stages{grid-template-columns:repeat(3,1fr)}}
+.stage{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:inherit;padding:clamp(16px,2vw,21px);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 42%),var(--bg-2);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s,transform .3s}
+.stage:hover{border-color:rgba(255,138,76,.42);box-shadow:0 0 42px -16px rgba(255,138,76,.6);transform:translateY(-2px)}
+.stage .st{display:block;font-family:var(--serif);font-size:1.06rem;color:var(--ink);margin-bottom:7px;letter-spacing:-.01em}
+.stage .sd{display:block;flex:1 1 auto;font-size:.845rem;color:var(--muted);line-height:1.58}
+.stage .sd b{color:var(--ink-2);font-weight:500}
+.stage .go{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:auto;padding-top:16px}
+.stage:hover .go{color:var(--accent-2)}
+/* ---------- hero intro (CSS/SVG only, honours reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .hero .topbar,.hero .eyebrow,.hero h1,.hero .lede,.hero .hero-links,.hero .stat{opacity:0;animation:heroRise .95s cubic-bezier(.22,.72,.24,1) forwards}
+  .hero .topbar{animation-delay:.05s;animation-duration:.7s}
+  .hero .eyebrow{animation-delay:.16s}
+  .hero h1{animation-delay:.28s;animation-duration:1.15s}
+  .hero .lede{animation-delay:.5s}
+  .hero .hero-links{animation-delay:.64s}
+  .hero .stat{animation-delay:calc(.78s + var(--i,0) * .09s)}
+  @keyframes heroRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+
+  .hero-art rect{transform-box:fill-box;transform-origin:50% 100%;animation:heroBar 1.05s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(.34s + var(--i,0) * .028s)}
+  @keyframes heroBar{from{transform:scaleY(.02)}to{transform:scaleY(1)}}
+
+  .hero-art polyline{stroke-dasharray:var(--len,1997);stroke-dashoffset:var(--len,1997);animation:heroDraw 2.4s cubic-bezier(.32,.68,.3,1) .52s forwards}
+  @keyframes heroDraw{to{stroke-dashoffset:0}}
+
+  .hero-art circle{opacity:0;animation:heroDot .55s ease-out forwards;animation-delay:calc(.52s + var(--i,0) * .075s)}
+  @keyframes heroDot{from{opacity:0}to{opacity:.85}}
+
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(46% 44% at 74% 10%,rgba(255,138,76,.22),transparent 66%);animation:heroBreathe 9s ease-in-out infinite}
+  @keyframes heroBreathe{0%,100%{opacity:.3}50%{opacity:.8}}
+}
 </style>
 </head>
 <body>
@@ -337,75 +380,75 @@ footer .note span{display:block;color:var(--muted-2)}
     <p class="eyebrow">Hotel booking cancellations</p>
     <h1>Reading the <em>cancellation</em> risk inside 80,101 hotel bookings.</h1>
     <p class="lede">
-      Two years of reservations from a city hotel and a resort hotel, taken from raw file to a
-      measured model: audit, exploratory analysis, encoding, scaling, feature selection and PCA,
-      closed with a side-by-side comparison. Every figure below is computed in the project notebook.
+      Two years of reservations from a city hotel and a resort hotel, prepared in Part 1 and measured
+      in Part 2: audit, exploratory analysis, encoding, scaling, feature selection and PCA, closed with
+      a side-by-side comparison. Every figure below is computed in the two project notebooks.
     </p>
     <div class="hero-links">
       <a class="btn ember" href="https://colab.research.google.com/drive/1it3bVWJ4fyECEZRlaXwwXnHU74zxBmsp" target="_blank" rel="noopener">Open the notebook <span aria-hidden="true">↗</span></a>
       <a class="btn" href="https://drive.google.com/drive/folders/1TxvKXPC8SQ7PTu7BDBUQZcQATG0SoeI2" target="_blank" rel="noopener">Project folder</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>80,101</b><span>bookings analysed</span></div>
-      <div class="stat"><b>25</b><span>source columns</span></div>
-      <div class="stat"><b>81</b><span>model features</span></div>
-      <div class="stat"><b>0.8380</b><span>ROC-AUC</span></div>
+      <div class="stat" style="--i:0"><b>80,101</b><span>bookings analysed</span></div>
+      <div class="stat" style="--i:1"><b>25</b><span>source columns</span></div>
+      <div class="stat" style="--i:2"><b>81</b><span>model features</span></div>
+      <div class="stat" style="--i:3"><b>0.8380</b><span>ROC-AUC</span></div>
     </div>
   </div>
   <div class="hero-art-wrap"><svg class="hero-art" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
-<rect x="11.1" y="292.6" width="25.8" height="127.4" fill="#ffffff" opacity=".07"/>
-<rect x="72.6" y="240.3" width="25.8" height="179.7" fill="#ffffff" opacity=".07"/>
-<rect x="134.2" y="207.4" width="25.8" height="212.6" fill="#ffffff" opacity=".07"/>
-<rect x="195.7" y="215.1" width="25.8" height="204.9" fill="#ffffff" opacity=".07"/>
-<rect x="257.2" y="292.7" width="25.8" height="127.3" fill="#ffffff" opacity=".07"/>
-<rect x="318.8" y="270.7" width="25.8" height="149.3" fill="#ffffff" opacity=".07"/>
-<rect x="380.3" y="278.2" width="25.8" height="141.8" fill="#ffffff" opacity=".07"/>
-<rect x="441.8" y="201.8" width="25.8" height="218.2" fill="#ffffff" opacity=".07"/>
-<rect x="503.4" y="120.4" width="25.8" height="299.6" fill="#ffffff" opacity=".07"/>
-<rect x="564.9" y="124.9" width="25.8" height="295.1" fill="#ffffff" opacity=".07"/>
-<rect x="626.5" y="129.3" width="25.8" height="290.7" fill="#ffffff" opacity=".07"/>
-<rect x="688.0" y="145.9" width="25.8" height="274.1" fill="#ffffff" opacity=".07"/>
-<rect x="749.5" y="133.2" width="25.8" height="286.8" fill="#ffffff" opacity=".07"/>
-<rect x="811.1" y="114.0" width="25.8" height="306.0" fill="#ffffff" opacity=".07"/>
-<rect x="872.6" y="141.4" width="25.8" height="278.6" fill="#ffffff" opacity=".07"/>
-<rect x="934.2" y="111.5" width="25.8" height="308.5" fill="#ffffff" opacity=".07"/>
-<rect x="995.7" y="163.6" width="25.8" height="256.4" fill="#ffffff" opacity=".07"/>
-<rect x="1057.2" y="184.3" width="25.8" height="235.7" fill="#ffffff" opacity=".07"/>
-<rect x="1118.8" y="200.2" width="25.8" height="219.8" fill="#ffffff" opacity=".07"/>
-<rect x="1180.3" y="165.4" width="25.8" height="254.6" fill="#ffffff" opacity=".07"/>
-<rect x="1241.8" y="135.3" width="25.8" height="284.7" fill="#ffffff" opacity=".07"/>
-<rect x="1303.4" y="101.6" width="25.8" height="318.4" fill="#ffffff" opacity=".07"/>
-<rect x="1364.9" y="84.0" width="25.8" height="336.0" fill="#ffffff" opacity=".07"/>
-<rect x="1426.5" y="116.4" width="25.8" height="303.6" fill="#ffffff" opacity=".07"/>
-<rect x="1488.0" y="113.1" width="25.8" height="306.9" fill="#ffffff" opacity=".07"/>
-<rect x="1549.5" y="151.4" width="25.8" height="268.6" fill="#ffffff" opacity=".07"/>
+<rect x="11.1" y="292.6" width="25.8" height="127.4" fill="#ffffff" opacity=".07"/ style="--i:0"/>
+<rect x="72.6" y="240.3" width="25.8" height="179.7" fill="#ffffff" opacity=".07"/ style="--i:1"/>
+<rect x="134.2" y="207.4" width="25.8" height="212.6" fill="#ffffff" opacity=".07"/ style="--i:2"/>
+<rect x="195.7" y="215.1" width="25.8" height="204.9" fill="#ffffff" opacity=".07"/ style="--i:3"/>
+<rect x="257.2" y="292.7" width="25.8" height="127.3" fill="#ffffff" opacity=".07"/ style="--i:4"/>
+<rect x="318.8" y="270.7" width="25.8" height="149.3" fill="#ffffff" opacity=".07"/ style="--i:5"/>
+<rect x="380.3" y="278.2" width="25.8" height="141.8" fill="#ffffff" opacity=".07"/ style="--i:6"/>
+<rect x="441.8" y="201.8" width="25.8" height="218.2" fill="#ffffff" opacity=".07"/ style="--i:7"/>
+<rect x="503.4" y="120.4" width="25.8" height="299.6" fill="#ffffff" opacity=".07"/ style="--i:8"/>
+<rect x="564.9" y="124.9" width="25.8" height="295.1" fill="#ffffff" opacity=".07"/ style="--i:9"/>
+<rect x="626.5" y="129.3" width="25.8" height="290.7" fill="#ffffff" opacity=".07"/ style="--i:10"/>
+<rect x="688.0" y="145.9" width="25.8" height="274.1" fill="#ffffff" opacity=".07"/ style="--i:11"/>
+<rect x="749.5" y="133.2" width="25.8" height="286.8" fill="#ffffff" opacity=".07"/ style="--i:12"/>
+<rect x="811.1" y="114.0" width="25.8" height="306.0" fill="#ffffff" opacity=".07"/ style="--i:13"/>
+<rect x="872.6" y="141.4" width="25.8" height="278.6" fill="#ffffff" opacity=".07"/ style="--i:14"/>
+<rect x="934.2" y="111.5" width="25.8" height="308.5" fill="#ffffff" opacity=".07"/ style="--i:15"/>
+<rect x="995.7" y="163.6" width="25.8" height="256.4" fill="#ffffff" opacity=".07"/ style="--i:16"/>
+<rect x="1057.2" y="184.3" width="25.8" height="235.7" fill="#ffffff" opacity=".07"/ style="--i:17"/>
+<rect x="1118.8" y="200.2" width="25.8" height="219.8" fill="#ffffff" opacity=".07"/ style="--i:18"/>
+<rect x="1180.3" y="165.4" width="25.8" height="254.6" fill="#ffffff" opacity=".07"/ style="--i:19"/>
+<rect x="1241.8" y="135.3" width="25.8" height="284.7" fill="#ffffff" opacity=".07"/ style="--i:20"/>
+<rect x="1303.4" y="101.6" width="25.8" height="318.4" fill="#ffffff" opacity=".07"/ style="--i:21"/>
+<rect x="1364.9" y="84.0" width="25.8" height="336.0" fill="#ffffff" opacity=".07"/ style="--i:22"/>
+<rect x="1426.5" y="116.4" width="25.8" height="303.6" fill="#ffffff" opacity=".07"/ style="--i:23"/>
+<rect x="1488.0" y="113.1" width="25.8" height="306.9" fill="#ffffff" opacity=".07"/ style="--i:24"/>
+<rect x="1549.5" y="151.4" width="25.8" height="268.6" fill="#ffffff" opacity=".07"/ style="--i:25"/>
 <polyline points="30.8,115.9 92.3,229.7 153.8,297.9 215.4,335.3 276.9,343.8 338.5,281.8 400.0,315.6 461.5,284.3 523.1,224.3 584.6,174.6 646.2,203.7 707.7,187.6 769.2,158.8 830.8,100.9 892.3,151.8 953.8,143.6 1015.4,212.0 1076.9,109.5 1138.5,191.5 1200.0,174.3 1261.5,196.7 1323.1,86.0 1384.6,109.3 1446.2,96.6 1507.7,85.7 1569.2,71.6" fill="none" stroke="#FF8A4C" stroke-width="2.6" opacity=".9" stroke-linejoin="round"/>
-<circle cx="30.8" cy="115.9" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="92.3" cy="229.7" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="153.8" cy="297.9" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="215.4" cy="335.3" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="276.9" cy="343.8" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="338.5" cy="281.8" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="400.0" cy="315.6" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="461.5" cy="284.3" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="523.1" cy="224.3" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="584.6" cy="174.6" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="646.2" cy="203.7" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="707.7" cy="187.6" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="769.2" cy="158.8" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="830.8" cy="100.9" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="892.3" cy="151.8" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="953.8" cy="143.6" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1015.4" cy="212.0" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1076.9" cy="109.5" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1138.5" cy="191.5" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1200.0" cy="174.3" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1261.5" cy="196.7" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1323.1" cy="86.0" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1384.6" cy="109.3" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1446.2" cy="96.6" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1507.7" cy="85.7" r="2.6" fill="#FF8A4C" opacity=".85"/>
-<circle cx="1569.2" cy="71.6" r="2.6" fill="#FF8A4C" opacity=".85"/>
+<circle cx="30.8" cy="115.9" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:0"/>
+<circle cx="92.3" cy="229.7" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:1"/>
+<circle cx="153.8" cy="297.9" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:2"/>
+<circle cx="215.4" cy="335.3" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:3"/>
+<circle cx="276.9" cy="343.8" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:4"/>
+<circle cx="338.5" cy="281.8" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:5"/>
+<circle cx="400.0" cy="315.6" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:6"/>
+<circle cx="461.5" cy="284.3" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:7"/>
+<circle cx="523.1" cy="224.3" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:8"/>
+<circle cx="584.6" cy="174.6" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:9"/>
+<circle cx="646.2" cy="203.7" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:10"/>
+<circle cx="707.7" cy="187.6" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:11"/>
+<circle cx="769.2" cy="158.8" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:12"/>
+<circle cx="830.8" cy="100.9" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:13"/>
+<circle cx="892.3" cy="151.8" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:14"/>
+<circle cx="953.8" cy="143.6" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:15"/>
+<circle cx="1015.4" cy="212.0" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:16"/>
+<circle cx="1076.9" cy="109.5" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:17"/>
+<circle cx="1138.5" cy="191.5" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:18"/>
+<circle cx="1200.0" cy="174.3" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:19"/>
+<circle cx="1261.5" cy="196.7" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:20"/>
+<circle cx="1323.1" cy="86.0" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:21"/>
+<circle cx="1384.6" cy="109.3" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:22"/>
+<circle cx="1446.2" cy="96.6" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:23"/>
+<circle cx="1507.7" cy="85.7" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:24"/>
+<circle cx="1569.2" cy="71.6" r="2.6" fill="#FF8A4C" opacity=".85"/ style="--i:25"/>
 </svg></div>
 </header>
 
@@ -458,7 +501,7 @@ footer .note span{display:block;color:var(--muted-2)}
   <div class="sec-head reveal">
     <div class="num">02<span>The data</span></div>
     <h2>Two years of bookings, already cleaned once.</h2>
-    <p class="dek">The working file is the output of a separate preprocessing notebook, so this study begins with an audit rather than a second clean-up.</p>
+    <p class="dek">The working file is the output of Part 1's preprocessing notebook, so Part 2 begins with an audit rather than a second clean-up.</p>
   </div>
   <div class="body reveal">
     <div class="grid wide-l">
@@ -1259,21 +1302,40 @@ footer .note span{display:block;color:var(--muted-2)}
 
 </main>
 
-<section class="links">
+<section class="links" id="project">
   <div class="links-inner reveal">
-    <div>
-      <h2>The work behind this page.</h2>
-      <p class="small" style="margin-top:12px;max-width:46ch">The notebook runs end to end on Colab and reads the data from the project folder. Charts here are redrawn from its outputs; the numbers are the notebook's own.</p>
+    <div class="close-head">
+      <div>
+        <h2>The project behind this page.</h2>
+        <p class="small" style="margin-top:12px;max-width:50ch">One semester project in two stages. Part 1 turns the raw reservation file into the working set; Part 2 audits that file and runs the study on this page. The notebooks read from the same project folder, and every figure here is taken from their own outputs.</p>
+      </div>
+      <div class="team">
+        <span class="lbl">Team</span>
+        <ul class="team-list">
+          <li>Moaz Ragab Kamel</li>
+          <li>Mostafa Waleed Mostafa</li>
+          <li>Mohamed Abdelwahab</li>
+        </ul>
+      </div>
     </div>
-    <div class="linklist">
-      <a href="https://colab.research.google.com/drive/1it3bVWJ4fyECEZRlaXwwXnHU74zxBmsp" target="_blank" rel="noopener">
-        <span><span class="k">Notebook</span><span class="t">DM Project — Analysis &amp; Transformation</span></span><span class="arr">↗</span>
+    <div class="stages">
+      <a class="stage" href="https://drive.google.com/file/d/1OiZsQM6QEbKoBRjHUYuvcBihcOCtLiax/view" target="_blank" rel="noopener">
+        <span class="lbl">Part 1 · Preprocessing</span>
+        <span class="st">Raw file to working set</span>
+        <span class="sd">Missing values, IQR outliers and the columns that leak the label are handled here, leaving <b>hotels_clean.csv</b> at 80,386 rows × 25 columns.</span>
+        <span class="go">Open the notebook ↗</span>
       </a>
-      <a href="https://drive.google.com/drive/folders/1TxvKXPC8SQ7PTu7BDBUQZcQATG0SoeI2" target="_blank" rel="noopener">
-        <span><span class="k">Data</span><span class="t">Project folder · hotels_clean.csv</span></span><span class="arr">↗</span>
+      <a class="stage" href="https://colab.research.google.com/drive/1it3bVWJ4fyECEZRlaXwwXnHU74zxBmsp" target="_blank" rel="noopener">
+        <span class="lbl">Part 2 · Analysis &amp; Transformation</span>
+        <span class="st">The study on this page</span>
+        <span class="sd">Audit down to <b>80,101 rows</b>, exploratory analysis, encoding, scaling, feature selection, PCA and four model setups on one fixed logistic regression.</span>
+        <span class="go">Open the notebook ↗</span>
       </a>
-      <a href="https://drive.google.com/file/d/1OiZsQM6QEbKoBRjHUYuvcBihcOCtLiax/view" target="_blank" rel="noopener">
-        <span><span class="k">Part 1</span><span class="t">Preprocessing notebook</span></span><span class="arr">↗</span>
+      <a class="stage" href="https://drive.google.com/drive/folders/1TxvKXPC8SQ7PTu7BDBUQZcQATG0SoeI2" target="_blank" rel="noopener">
+        <span class="lbl">Data</span>
+        <span class="st">Project folder</span>
+        <span class="sd">The source of both notebooks, holding the cleaned <b>hotels_clean.csv</b> this page is built from.</span>
+        <span class="go">Open the folder ↗</span>
       </a>
     </div>
   </div>
@@ -1287,7 +1349,7 @@ footer .note span{display:block;color:var(--muted-2)}
     </div>
     <p class="note">
       80,101 bookings · 81 features · ROC-AUC 0.8380
-      <span>Every figure on this page is computed in the project notebook.</span>
+      <span>Every figure on this page is computed in the project notebooks.</span>
     </p>
   </div>
 </footer>
